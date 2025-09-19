@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Secure Blockchain Voting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #06b6d4;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --background: #0f172a;
+            --foreground: #f8fafc;
+            --muted: #64748b;
+            --muted-foreground: #94a3b8;
+            --card: #1e293b;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0891b2;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--card);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--background) 0%, rgba(30, 41, 59, 0.3) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            max-width: 48rem;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .icon-shield { background: rgba(6, 182, 212, 0.1); color: var(--primary); }
+        .icon-eye { background: rgba(139, 92, 246, 0.1); color: var(--secondary); }
+        .icon-lock { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+        .icon-users { background: rgba(6, 182, 212, 0.1); color: var(--primary); }
+
+        .feature-card h3 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: var(--background);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* Voting Dashboard */
+        .voting-dashboard {
+            padding: 5rem 0;
+            background: rgba(30, 41, 59, 0.3);
+        }
+
+        .dashboard-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .poll {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .poll h3 {
+            margin-bottom: 1rem;
+        }
+
+        .poll-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .poll-option:hover {
+            border-color: var(--primary);
+        }
+
+        .poll-option.selected {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .vote-count {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            background: var(--background);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--foreground);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <nav class="nav container">
+        <div class="logo">🗳️ SecureVote</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#vote">Vote</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <a href="#vote" class="btn btn-primary">Connect Wallet</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>The Future of <span class="highlight">Secure Voting</span> is Here</h1>
+            <p>Experience democracy powered by blockchain technology. Every vote is secure, transparent, and immutable. Your voice matters, and now it's protected by cryptographic security.</p>
+            <div class="hero-buttons">
+                <a href="#vote" class="btn btn-primary">Start Voting</a>
+                <a href="#how-it-works" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-shield">🛡️</div>
+                <h3>Blockchain Secured</h3>
+                <p>Every vote is cryptographically secured and stored on an immutable blockchain</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-eye">👁️</div>
+                <h3>Fully Transparent</h3>
+                <p>All voting data is publicly verifiable while maintaining voter privacy</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-lock">🔒</div>
+                <h3>Anonymous Voting</h3>
+                <p>Your vote is private and anonymous, protected by zero-knowledge proofs</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-users">👥</div>
+                <h3>Decentralized</h3>
+                <p>No single point of failure - powered by a distributed network</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How Blockchain Voting Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Connect Your Wallet</h3>
+                <p>Securely connect your blockchain wallet to verify your identity and eligibility to vote</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Cast Your Vote</h3>
+                <p>Select your preferred candidates or options. Your vote is encrypted and prepared for blockchain submission</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Blockchain Verification</h3>
+                <p>Your vote is cryptographically secured and permanently recorded on the blockchain for transparency</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Real-time Results</h3>
+                <p>View live, verifiable results as votes are tallied automatically by smart contracts</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Voting Dashboard -->
+<section class="voting-dashboard" id="vote">
+    <div class="container">
+        <h2 class="section-title">Active Polls</h2>
+        <div class="dashboard-card">
+            <div class="poll">
+                <h3>Presidential Election 2024</h3>
+                <p>Choose your preferred candidate for the upcoming presidential election.</p>
+                <div class="poll-option" onclick="selectOption(this, 'president')">
+                    <span>Candidate A</span>
+                    <span class="vote-count">1,247 votes</span>
+                </div>
+                <div class="poll-option" onclick="selectOption(this, 'president')">
+                    <span>Candidate B</span>
+                    <span class="vote-count">987 votes</span>
+                </div>
+                <div class="poll-option" onclick="selectOption(this, 'president')">
+                    <span>Candidate C</span>
+                    <span class="vote-count">654 votes</span>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="submitVote('president')">Submit Vote</button>
+            </div>
+
+            <div class="poll">
+                <h3>City Council Proposition</h3>
+                <p>Vote on the new public transportation funding initiative.</p>
+                <div class="poll-option" onclick="selectOption(this, 'proposition')">
+                    <span>Yes - Support the initiative</span>
+                    <span class="vote-count">2,156 votes</span>
+                </div>
+                <div class="poll-option" onclick="selectOption(this, 'proposition')">
+                    <span>No - Oppose the initiative</span>
+                    <span class="vote-count">1,432 votes</span>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="submitVote('proposition')">Submit Vote</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="#vote">Vote Now</a>
+                <a href="#results">View Results</a>
+                <a href="#verify">Verify Vote</a>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#security">Security</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#contact">Contact Us</a>
+                <a href="#help">Help Center</a>
+                <a href="#docs">Documentation</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#compliance">Compliance</a>
+            </div>
+        </div>
+        <p style="color: var(--muted-foreground); margin-top: 2rem;">
+            © 2024 SecureVote. Securing democracy through blockchain technology.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Voting functionality
+    let selectedVotes = {};
+
+    function selectOption(element, pollType) {
+        // Remove selection from other options in the same poll
+        const pollOptions = element.parentElement.querySelectorAll('.poll-option');
+        pollOptions.forEach(option => option.classList.remove('selected'));
+
+        // Select the clicked option
+        element.classList.add('selected');
+        selectedVotes[pollType] = element.querySelector('span').textContent;
+    }
+
+    function submitVote(pollType) {
+        if (!selectedVotes[pollType]) {
+            alert('Please select an option before voting.');
+            return;
+        }
+
+        // Simulate blockchain transaction
+        const loadingMessage = `Submitting your vote for ${pollType} to the blockchain...`;
+        alert(loadingMessage);
+
+        // Simulate network delay
+        setTimeout(() => {
+            alert(`Vote successfully recorded on blockchain!\nYour vote: ${selectedVotes[pollType]}\nTransaction Hash: 0x${Math.random().toString(16).substr(2, 8)}`);
+
+            // Update vote count (simulation)
+            const selectedOption = document.querySelector(`[onclick*="${pollType}"].selected`);
+            if (selectedOption) {
+                const voteCountElement = selectedOption.querySelector('.vote-count');
+                const currentCount = parseInt(voteCountElement.textContent.match(/\d+/)[0]);
+                voteCountElement.textContent = `${currentCount + 1} votes`;
+            }
+
+            // Disable voting for this poll
+            const pollOptions = document.querySelectorAll(`[onclick*="${pollType}"]`);
+            pollOptions.forEach(option => {
+                option.style.pointerEvents = 'none';
+                option.style.opacity = '0.6';
+            });
+
+            const submitButton = event.target;
+            submitButton.textContent = 'Vote Recorded';
+            submitButton.disabled = true;
+            submitButton.style.opacity = '0.6';
+        }, 2000);
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Simulate real-time vote updates
+    setInterval(() => {
+        const voteCountElements = document.querySelectorAll('.vote-count');
+        voteCountElements.forEach(element => {
+            if (Math.random() < 0.1) { // 10% chance to update
+                const currentCount = parseInt(element.textContent.match(/\d+/)[0]);
+                element.textContent = `${currentCount + Math.floor(Math.random() * 3) + 1} votes`;
+            }
+        });
+    }, 5000);
+</script>
+</body>
+</html>
